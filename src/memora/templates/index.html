@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memora</title>
+  <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="navbar-logo">Memora</a>
+    <div class="navbar-actions">
+      <button type="button" id="new-note-button" class="new-note-button" title="New note" aria-label="New note">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="7" y1="2" x2="7" y2="12"/>
+          <line x1="2" y1="7" x2="12" y2="7"/>
+        </svg>
+      </button>
+      <div class="user-profile">
+        <span class="user-avatar">U</span>
+        <span class="user-name">User</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-layout">
+    <aside class="sidebar">
+      <a href="/" class="sidebar-link sidebar-link-active">
+        All notes <span class="sidebar-count">4</span>
+      </a>
+      <a href="/recent" class="sidebar-link">Recent</a>
+      <a href="/favorites" class="sidebar-link">Favorites</a>
+      <a href="/trash" class="sidebar-link">Trash</a>
+
+      <div class="sidebar-heading">Folders</div>
+      <a href="/folders/school" class="sidebar-link">School</a>
+      <a href="/folders/personal" class="sidebar-link">Personal</a>
+      <a href="/folders/work" class="sidebar-link">Work</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="main-content-container">
+        <input type="search" id="note-search" class="note-search" placeholder="Search notes…" autocomplete="off">
+
+        <div class="notes-header">
+          <h1 class="notes-title">All notes</h1>
+          <span class="notes-count">4 files</span>
+        </div>
+
+        <ul id="note-list" class="note-list">
+          <li id="note-project-ideas" class="note-item" data-note-name="project-ideas.md">
+            <a href="/notes/project-ideas" class="note-link">
+              <span class="note-name">project-ideas.md</span>
+              <span class="note-details">412 words · Dec 22, 2026</span>
+            </a>
+          </li>
+          <li id="note-meeting-notes" class="note-item" data-note-name="meeting-notes.md">
+            <a href="/notes/meeting-notes" class="note-link">
+              <span class="note-name">meeting-notes.md</span>
+              <span class="note-details">1,280 words · Dec 20, 2026</span>
+            </a>
+          </li>
+          <li id="note-reading-list" class="note-item" data-note-name="reading-list.md">
+            <a href="/notes/reading-list" class="note-link">
+              <span class="note-name">reading-list.md</span>
+              <span class="note-details">96 words · Dec 18, 2026</span>
+            </a>
+          </li>
+          <li id="note-todo" class="note-item" data-note-name="todo.md">
+            <a href="/notes/todo" class="note-link">
+              <span class="note-name">todo.md</span>
+              <span class="note-details">57 words · Dec 15, 2026</span>
+            </a>
+          </li>
+        </ul>
+
+        <div id="no-search-results" class="empty-message" hidden>No notes match your search.</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const noteSearch = document.getElementById("note-search");
+    const noteList = document.getElementById("note-list");
+    const noSearchResults = document.getElementById("no-search-results");
+    const noteItems = noteList.querySelectorAll(".note-item");
+
+    noteSearch.addEventListener("input", () => {
+      const query = noteSearch.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      noteItems.forEach((noteItem) => {
+        const noteName = noteItem.dataset.noteName.toLowerCase();
+        const isMatch = noteName.includes(query);
+        noteItem.hidden = !isMatch;
+        if (isMatch) visibleCount++;
+      });
+
+      noteList.hidden = visibleCount === 0;
+      noSearchResults.hidden = visibleCount !== 0;
+    });
+  </script>
+</body>
+</html>
